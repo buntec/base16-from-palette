@@ -57,7 +57,7 @@
 
           formatting = pkgs.runCommand "check-formatting" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${
-              lib.concatMapStringsSep " " toString (
+              lib.concatMapStringsSep " " (path: "${path}") (
                 lib.fileset.toList (lib.fileset.fileFilter (file: file.hasExt "nix") ./.)
               )
             }
